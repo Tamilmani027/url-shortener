@@ -37,7 +37,7 @@ const Dashboard = () => {
       try {
         setLoading(true)
         setError('')
-        const response = await axios.get('/dashboard/stats')
+        const response = await axios.get('api/dashboard/stats')
         if (active) setStats(response.data?.data || emptyStats)
       } catch (requestError) {
         if (active) {

@@ -30,7 +30,7 @@ const Login = () => {
 
  const handleSubmit = async (values) => {
   try {
-    const response = await axios.post("/login", values);
+    const response = await axios.post("/api/login", values);
     const { user } = response.data;
     if (user) {
       localStorage.setItem("user", JSON.stringify(user));
@@ -45,6 +45,8 @@ const Login = () => {
     toast.success("Login successful!");
   } catch (error) {
     console.error(error.response?.data);
+    toast.success("Login failed!");
+
   }
 };
 
