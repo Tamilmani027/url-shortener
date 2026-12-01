@@ -9,7 +9,8 @@ import { Provider } from 'react-redux'
 import store from './store/ReduxStore'
 import { setupAuthInterceptor } from './utils/authInterceptor'
 
-axios.defaults.baseURL = import.meta.env.VITE_API_URL || 'https://url-shortener-wpij.onrender.com';
+const configuredApiUrl = (import.meta.env.VITE_API_URL || 'https://url-shortener-wpij.onrender.com').replace(/\/+$/, '');
+axios.defaults.baseURL = configuredApiUrl.endsWith('/api') ? configuredApiUrl : `${configuredApiUrl}/api`;
 
 const token = localStorage.getItem('token');
 if (token) {
