@@ -30,7 +30,7 @@ const Login = () => {
 
  const handleSubmit = async (values) => {
   try {
-    const response = await axios.post("/api/login", values);
+    const response = await axios.post("/login", values);
     const { user } = response.data;
     if (user) {
       localStorage.setItem("user", JSON.stringify(user));
